@@ -1,5 +1,6 @@
 package com.example.url_shortener.exception;
 
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -50,6 +51,48 @@ public class GlobalExceptionHandler {
 
         problem.setTitle("Validation Error");
         problem.setProperty("errors", errors);
+
+        return problem;
+    }
+
+    @ExceptionHandler(ShortCodeAlreadyExistsException.class)
+    public ProblemDetail handleDuplicateShortCode(
+            ShortCodeAlreadyExistsException exception
+    ) {
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage()
+        );
+
+        problem.setTitle("Duplicate Short Code");
+
+        return problem;
+    }
+
+    @ExceptionHandler(InvalidUrlUpdateException.class)
+    public ProblemDetail handleInvalidUrlUpdate(
+            InvalidUrlUpdateException exception
+    ) {
+
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                exception.getMessage()
+        );
+    }
+
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ProblemDetail handleOptimisticLockingFailure(
+            OptimisticLockingFailureException exception
+    ){
+        ProblemDetail problem =
+                ProblemDetail.forStatusAndDetail(
+                        HttpStatus.CONFLICT,
+                        "The URL was modified by another request. "
+                                + "Please retrieve the latest data and retry."
+                );
+
+        problem.setTitle("Concurrent Update Conflict");
 
         return problem;
     }

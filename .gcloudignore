@@ -1,0 +1,7 @@
+.gcloudignore
+.git/
+.idea/
+target/
+*.iml
+.env
+.env.*

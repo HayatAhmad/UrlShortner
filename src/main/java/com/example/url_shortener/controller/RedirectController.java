@@ -19,7 +19,7 @@ public class RedirectController {
 
     private final UrlService urlService;
 
-    @GetMapping("/{shortCode:[a-zA-Z0-9]{1,32}}")
+    @GetMapping("/{shortCode:[a-zA-Z0-9-]{1,32}}")
     public ResponseEntity<Void> redirect(@PathVariable String shortCode){
         ShortUrlResponse response = urlService.getOriginalUrl(shortCode);
 

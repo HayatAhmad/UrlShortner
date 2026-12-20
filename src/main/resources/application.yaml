@@ -45,7 +45,7 @@ app:
   url:
     base-url: http://localhost:8081
     default-code-length: 7
-    cache-ttl: 24h
+    cache-ttl: 5m
 
 logging:
   level:
