@@ -28,6 +28,27 @@ spring:
       port: 6379
       timeout: 2s
 
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        max.block.ms: 1000
+    consumer:
+      group-id: url-analytics-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 500
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      type: batch
+      ack-mode: batch
+      concurrency: 1
+
 server:
   port: 8081
 
@@ -46,7 +67,11 @@ app:
     base-url: http://localhost:8081
     default-code-length: 7
     cache-ttl: 5m
+  kafka:
+    topics:
+      click-event: url-click-events
 
 logging:
   level:
     com.example.url_shortener: DEBUG
+
